@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Art Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        .artwork {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Art Gallery</h1>
+<button onclick="loadArtworks()">Load artworks</button>
+
+<div id="artworks"></div>
+
+<script>
+    function loadArtworks() {
+        fetch("http://localhost:8082/artworks")
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById("artworks");
+                container.innerHTML = "";
+
+                data.forEach(a => {
+                    container.innerHTML += `
+                        <div class="artwork">
+                            <b>Title:</b> ${a.name}<br>
+                            <b>Year:</b> ${a.year}<br>
+                            <b>Price:</b> ${a.price}
+                        </div>
+                    `;
+                });
+            })
+            .catch(error => {
+                console.error("Error:", error);
+            });
+    }
+</script>
+
+</body>
+</html>
